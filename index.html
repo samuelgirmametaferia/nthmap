@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>nthmap – Causal Loop Diagram Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Cytoscape.js + Ace Editor -->
+  <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.7/ace.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="branding">
+        <span class="logo-dot">n</span>
+        <span class="logo-text">thmap</span>
+      </div>
+      <div class="header-subtitle" id="doc-title-display-wrap">
+        <span id="doc-title-display" class="doc-title-display hidden" aria-live="polite"></span>
+        <span class="header-subtitle-fallback">Revolutionary graphing for causal loop diagrams and advanced systems graphs</span>
+      </div>
+      <div class="header-actions">
+        <label class="theme-label">Theme</label>
+        <select id="theme-select" class="theme-select" aria-label="Visual theme">
+          <option value="dark-science">Dark science</option>
+          <option value="paper-ready">Paper-ready</option>
+          <option value="presentation">Presentation</option>
+        </select>
+        <button id="btn-command-palette" class="btn btn-secondary" title="Command Palette (Ctrl+Shift+P)">⌘</button>
+      </div>
+    </header>
+
+    <main class="app-main" id="app-main-grid">
+      <section class="panel panel-editor" data-panel-id="editor">
+        <div class="panel-header">
+          <span class="panel-drag-handle" title="Drag to reorder">⋮⋮</span>
+          <h2>Script</h2>
+          <div class="panel-header-actions">
+            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden-input" />
+            <input type="file" id="import-csv-input" accept=".csv,text/csv,text/plain" class="hidden-input" />
+            <input type="file" id="open-script-input" accept=".js,.nth,.txt,text/plain" class="hidden-input" />
+            <input type="file" id="load-project-input" accept=".json,application/json" class="hidden-input" />
+            <button id="btn-open-script" class="btn btn-secondary" title="Open script file">Open</button>
+            <button id="btn-save-script" class="btn btn-secondary" title="Save script (Ctrl+S)">Save</button>
+            <button id="btn-save-project" class="btn btn-secondary" title="Save full project">Save project</button>
+            <button id="btn-load-project" class="btn btn-secondary" title="Load project">Load project</button>
+            <button id="btn-import-json" class="btn btn-secondary" title="Import JSON">Import JSON</button>
+            <button id="btn-import-csv" class="btn btn-secondary" title="Import CSV">Import CSV</button>
+            <button id="btn-export-json" class="btn btn-secondary" title="Export JSON">Export JSON</button>
+            <button id="btn-load-example" class="btn btn-secondary">Example</button>
+            <button id="btn-run" class="btn btn-primary" title="Run (F5 / Ctrl+Enter)">Run ▶</button>
+            <button class="panel-minimize-btn" title="Minimize panel">−</button>
+          </div>
+        </div>
+        <div class="panel-body">
+        <div id="editor-wrap" class="editor-wrap">
+          <div id="editor" class="editor-inner"></div>
+        </div>
+        <div id="script-status" class="status-bar"></div>
+        <div class="panel-footer">
+          <span class="hint-title">title("Name")</span>
+          <span class="hint-title">legend(…)</span>
+          <span class="hint-title">section("Name", ["id1","id2"])</span>
+          <span class="hint-title">node(…)</span>
+          <span class="hint-title">edge(…)</span>
+          <span class="hint-title">option(…)</span>
+          <span class="hint-title">loop(…)</span>
+        </div>
+        </div>
+      </section>
+
+      <section class="panel panel-graph" data-panel-id="graph">
+        <div class="panel-header">
+          <span class="panel-drag-handle" title="Drag to reorder">⋮⋮</span>
+          <h2>Graph</h2>
+          <div class="panel-header-actions graph-toolbar">
+            <select id="layout-select" class="layout-select" title="Layout algorithm">
+              <option value="cose">Force (Cose)</option>
+              <option value="circle">Circle</option>
+              <option value="grid">Grid</option>
+              <option value="breadthfirst">Breadth-first</option>
+              <option value="concentric">Concentric</option>
+              <option value="compact">Compact (tight)</option>
+            </select>
+            <button id="btn-zoom-in" class="btn btn-icon" title="Zoom in">+</button>
+            <button id="btn-zoom-out" class="btn btn-icon" title="Zoom out">−</button>
+            <button id="btn-fit" class="btn btn-icon" title="Fit to view">⊡</button>
+            <select id="export-scale-select" class="layout-select" title="PNG scale">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="3">3×</option>
+            </select>
+            <label class="export-legend-label"><input type="checkbox" id="export-include-legend" title="Include title and legend in PNG" /> Legend</label>
+            <button id="btn-toggle-legend-panel" class="btn btn-secondary" title="Show/hide legend panel">Legend panel</button>
+            <button id="btn-copy-layout" class="btn btn-secondary" title="Copy node positions to paste into option() and preserve layout">Copy layout</button>
+            <button id="btn-quick-export" class="btn btn-primary" title="Fit graph and capture visible area (includes all labels)">Quick export</button>
+            <button id="btn-export-png" class="btn btn-secondary">PNG</button>
+            <button id="btn-export-svg" class="btn btn-secondary">SVG</button>
+            <button id="btn-export-nodes-csv" class="btn btn-secondary" title="Export nodes CSV">Nodes CSV</button>
+            <button id="btn-export-edges-csv" class="btn btn-secondary" title="Export edges CSV">Edges CSV</button>
+            <button class="panel-minimize-btn" title="Minimize panel">−</button>
+          </div>
+        </div>
+        <div class="panel-body">
+        <div class="graph-wrapper">
+          <div id="graph" class="graph-container"></div>
+          <div id="loop-labels-overlay" class="loop-labels-overlay" aria-hidden="true"></div>
+        </div>
+        <div id="legend-panel-wrap" class="legend-panel-wrap hidden">
+          <h3 id="legend-panel-title" class="legend-panel-title"></h3>
+          <p id="legend-panel-description" class="legend-panel-description"></p>
+          <ul id="legend-panel-items" class="legend-panel-items"></ul>
+        </div>
+        <div class="panel-footer graph-footer">
+          <div id="graph-legend-full" class="graph-legend-full" aria-label="Legend"></div>
+        </div>
+        </div>
+      </section>
+
+      <section class="panel panel-analysis" data-panel-id="analysis">
+        <div class="panel-header">
+          <span class="panel-drag-handle" title="Drag to reorder">⋮⋮</span>
+          <h2>Analysis & Loops</h2>
+          <div class="panel-header-actions">
+            <button class="panel-minimize-btn" title="Minimize panel">−</button>
+          </div>
+        </div>
+        <div class="panel-body">
+        <div class="analysis-section">
+          <h3>Sections</h3>
+          <ul id="sections-list" class="list"></ul>
+        </div>
+        <div class="analysis-section">
+          <h3>Feedback loops</h3>
+          <ul id="loops-list" class="list"></ul>
+        </div>
+        <div class="analysis-section">
+          <h3>Leverage points</h3>
+          <p class="analysis-note">
+            Nodes ranked by connectivity (in + out degree).
+          </p>
+          <ul id="leverage-list" class="list"></ul>
+        </div>
+        <div class="analysis-section">
+          <h3>Details</h3>
+          <div id="details-panel" class="details-panel">
+            Click a node or edge to inspect its attributes.
+          </div>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="panel-dock" class="panel-dock" aria-label="Minimized panels">
+      <!-- Minimized panels snap here -->
+    </div>
+
+    <footer class="app-status-bar" id="app-status-bar">
+      <span class="status-item" id="status-position">Ln 1, Col 1</span>
+      <span class="status-item" id="status-zoom">100%</span>
+      <span class="status-item status-message" id="status-message">Ready</span>
+    </footer>
+  </div>
+
+  <div id="command-palette-overlay" class="command-palette-overlay" aria-hidden="true">
+    <div class="command-palette">
+      <input type="text" id="command-palette-input" class="command-palette-input" placeholder="Type a command or search…" autocomplete="off" />
+      <ul id="command-palette-list" class="command-palette-list"></ul>
+    </div>
+  </div>
+
+  <div id="find-overlay" class="find-overlay" aria-hidden="true">
+    <div class="find-bar">
+      <input type="text" id="find-input" class="find-input" placeholder="Find" />
+      <button id="find-prev" class="btn btn-small">↑ Prev</button>
+      <button id="find-next" class="btn btn-small">↓ Next</button>
+      <button id="find-close" class="btn btn-small">Close</button>
+    </div>
+  </div>
+
+  <div id="shortcuts-modal-overlay" class="shortcuts-modal-overlay" aria-hidden="true">
+    <div class="shortcuts-modal">
+      <div class="shortcuts-modal-header">
+        <h2>Keyboard shortcuts</h2>
+        <button id="shortcuts-modal-close" class="btn btn-small" aria-label="Close">×</button>
+      </div>
+      <table class="shortcuts-table" id="shortcuts-table"></table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

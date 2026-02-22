@@ -1,0 +1,419 @@
+// =========================
+// TITLE
+// =========================
+title("Access to Clean Water – Comprehensive Causal Loop Diagram");
+
+// =========================
+// LEGEND
+// =========================
+legend({
+  title: "Legend",
+  description:
+    "Key factors and feedback loops shaping access to clean water. Made with nthmap.",
+  items: [
+    { symbol: "+", label: "Positive / same-direction effect" },
+    { symbol: "−", label: "Negative / opposite-direction effect" },
+    { symbol: "R", label: "Reinforcing feedback loop" },
+    { symbol: "B", label: "Balancing feedback loop" }
+  ]
+});
+
+// =========================
+// OPTIONS – layout, styling, saved positions
+// =========================
+option({
+  layout: "compact",
+  edgeCurveStyle: "bezier",
+  nodeFontSize: 11,
+  nodeFontFamily: "Inter, system-ui, sans-serif",
+  edgeFontSize: 9,
+  edgeFontFamily: "Inter, system-ui, sans-serif",
+  backgroundColor: "#020617",
+  sectionPadding: 18,
+  sectionBackgroundColor: "rgba(15,23,42,0.65)",
+  sectionBorderColor: "rgba(129,140,248,0.85)",
+  sectionBorderWidth: 2,
+  sectionBorderStyle: "dashed",
+  sectionFontFamily: "Inter, system-ui, sans-serif",
+  sectionTextColor: "#e5e7eb",
+  showNodeLabels: true,
+  positions: {
+    "section-0": { "x": -328.6, "y": 359.2 },
+    "section-1": { "x": -92.1,  "y": 163.2 },
+    "section-2": { "x": -463.6, "y": 465.9 },
+    "section-3": { "x": -485.7, "y": 148.6 },
+    "ACW":       { "x": -19.4,  "y": 524.1 },
+    "IQ":        { "x": 185.1,  "y": 642.1 },
+    "GF":        { "x": 192.3,  "y": 381.7 },
+    "MWS":       { "x": -16.1,  "y": 632.4 },
+    "CM":        { "x": -829.3, "y": 246.4 },
+    "CT":        { "x": -821.6, "y": 95   },
+    "WD":        { "x": -92.3,  "y": 215.8 },
+    "WC":        { "x": 38.9,   "y": 122.6 },
+    "GL":        { "x": -227.2, "y": 142.5 },
+    "RW":        { "x": -88.7,  "y": 127   },
+    "PH":        { "x": -441.2, "y": 439.7 },
+    "EP":        { "x": -289.7, "y": 382.4 },
+    "P":         { "x": -640.3, "y": 470.3 },
+    "ED":        { "x": -462.1, "y": 583   },
+    "HE":        { "x": -509.4, "y": 488.4 },
+    "WDHW":      { "x": -441.9, "y": 330.9 },
+    "UWS":       { "x": -434.5, "y": 117.4 },
+    "TSCW":      { "x": -541,   "y": 179.7 }
+  }
+});
+
+// =========================
+// SECTIONS – visual groups
+// =========================
+section("Core & Infrastructure", ["ACW", "IQ", "GF", "MWS", "CM", "CT"]);
+section("Environmental & Resource", ["WD", "WC", "GL", "RW"]);
+section("Social & Economic", ["PH", "EP", "P", "ED", "HE", "WDHW"]);
+section("Behavior & Usage", ["UWS", "TSCW"]);
+
+// =========================
+// NODES – Core & Infrastructure
+// =========================
+node("ACW", {
+  label: "Access to Clean Water",
+  group: "core",
+  shape: "ellipse",
+  size: 70,
+  color: "#4f46e5",
+  fontSize: 12
+});
+
+node("IQ", {
+  label: "Infrastructure Quality",
+  group: "infrastructure",
+  shape: "rectangle",
+  size: 60,
+  color: "#16a34a"
+});
+
+node("GF", {
+  label: "Government Funding",
+  group: "policy",
+  shape: "hexagon",
+  size: 60,
+  color: "#f59e0b"
+});
+
+node("MWS", {
+  label: "Maintenance of Water Systems",
+  group: "infrastructure",
+  shape: "rectangle",
+  size: 60,
+  color: "#16a34a"
+});
+
+node("CM", {
+  label: "Community Management",
+  group: "social",
+  shape: "ellipse",
+  size: 55,
+  color: "#f43f5e"
+});
+
+node("CT", {
+  label: "Community Trust",
+  group: "social",
+  shape: "ellipse",
+  size: 55,
+  color: "#f43f5e"
+});
+
+// =========================
+// NODES – Environmental & Resource
+// =========================
+node("WD", {
+  label: "Water Demand",
+  group: "behavior",
+  shape: "ellipse",
+  size: 55,
+  color: "#22d3ee"
+});
+
+node("WC", {
+  label: "Water Contamination",
+  group: "environmental",
+  shape: "ellipse",
+  size: 55,
+  color: "#14b8a6"
+});
+
+node("GL", {
+  label: "Groundwater Levels",
+  group: "environmental",
+  shape: "ellipse",
+  size: 55,
+  color: "#0ea5e9"
+});
+
+node("RW", {
+  label: "Rainfall / Natural Supply",
+  group: "environmental",
+  shape: "ellipse",
+  size: 50,
+  color: "#3b82f6"
+});
+
+// =========================
+// NODES – Social & Economic
+// =========================
+node("PH", {
+  label: "Public Health",
+  group: "social",
+  shape: "ellipse",
+  size: 60,
+  color: "#ef4444"
+});
+
+node("EP", {
+  label: "Economic Productivity",
+  group: "economic",
+  shape: "ellipse",
+  size: 60,
+  color: "#8b5cf6"
+});
+
+node("P", {
+  label: "Poverty",
+  group: "social",
+  shape: "ellipse",
+  size: 60,
+  color: "#ef4444"
+});
+
+node("ED", {
+  label: "Education Level",
+  group: "social",
+  shape: "ellipse",
+  size: 55,
+  color: "#f472b6"
+});
+
+node("HE", {
+  label: "Hygiene Education",
+  group: "social",
+  shape: "ellipse",
+  size: 55,
+  color: "#f472b6"
+});
+
+node("WDHW", {
+  label: "Waterborne Disease Incidence",
+  group: "social",
+  shape: "ellipse",
+  size: 55,
+  color: "#f87171"
+});
+
+// =========================
+// NODES – Behavior & Usage
+// =========================
+node("UWS", {
+  label: "Use of Water Systems",
+  group: "behavior",
+  shape: "ellipse",
+  size: 55,
+  color: "#10b981"
+});
+
+node("TSCW", {
+  label: "Time Spent Collecting Water",
+  group: "behavior",
+  shape: "ellipse",
+  size: 55,
+  color: "#22d3ee"
+});
+
+// =========================
+// EDGES – Infrastructure & Policy
+// =========================
+edge("GF", "IQ", {
+  label: "+",
+  description: "More government funding improves infrastructure quality"
+});
+
+edge("IQ", "MWS", {
+  label: "+",
+  description: "Better infrastructure enables better maintenance"
+});
+
+edge("MWS", "ACW", {
+  label: "+",
+  description: "Well-maintained systems increase access to clean water"
+});
+
+edge("ACW", "PH", {
+  label: "+",
+  description: "Clean water access improves public health"
+});
+
+edge("PH", "EP", {
+  label: "+",
+  description: "Better public health increases productivity"
+});
+
+edge("EP", "GF", {
+  label: "+",
+  description: "Higher productivity allows more government funding"
+});
+
+edge("PH", "ACW", {
+  label: "+",
+  description: "Healthy communities sustain and expand water access"
+});
+
+// =========================
+// EDGES – Social & Community
+// =========================
+edge("CM", "CT", {
+  label: "+",
+  description: "Community management strengthens trust"
+});
+
+edge("CT", "UWS", {
+  label: "+",
+  description: "More community trust increases system usage"
+});
+
+edge("UWS", "CT", {
+  label: "+",
+  description: "Successful use of systems reinforces trust"
+});
+
+edge("HE", "PH", {
+  label: "+",
+  description: "Hygiene education improves public health"
+});
+
+edge("ED", "HE", {
+  label: "+",
+  description: "Higher education encourages hygiene practices"
+});
+
+edge("ED", "P", {
+  label: "−",
+  description: "Higher education reduces poverty"
+});
+
+edge("EP", "ED", {
+  label: "+",
+  description: "Higher productivity enables better education access"
+});
+
+edge("P", "CT", {
+  label: "−",
+  description: "Higher poverty can erode community trust"
+});
+
+// =========================
+// EDGES – Environmental
+// =========================
+edge("RW", "GL", {
+  label: "+",
+  description: "More rainfall increases groundwater levels"
+});
+
+edge("GL", "ACW", {
+  label: "+",
+  description: "Higher groundwater levels improve access"
+});
+
+edge("ACW", "GL", {
+  label: "−",
+  description: "More extraction lowers groundwater levels"
+});
+
+edge("WD", "WC", {
+  label: "+",
+  description: "Higher demand increases contamination risk"
+});
+
+edge("WC", "ACW", {
+  label: "−",
+  description: "Contamination reduces effective access to clean water"
+});
+
+edge("ACW", "WD", {
+  label: "−",
+  description: "Better access reduces demand pressure on unsafe sources"
+});
+
+// =========================
+// EDGES – Behavioral & Health
+// =========================
+edge("ACW", "UWS", {
+  label: "+",
+  description: "Better access increases use of formal water systems"
+});
+
+edge("UWS", "TSCW", {
+  label: "−",
+  description: "Using nearby systems reduces time spent collecting"
+});
+
+edge("TSCW", "P", {
+  label: "+",
+  description: "More time collecting water increases poverty"
+});
+
+edge("P", "ACW", {
+  label: "−",
+  description: "Higher poverty reduces ability to maintain access"
+});
+
+edge("WDHW", "PH", {
+  label: "−",
+  description: "Waterborne disease reduces public health"
+});
+
+edge("ACW", "WDHW", {
+  label: "−",
+  description: "More clean water reduces disease incidence"
+});
+
+// =========================
+// LOOPS – Valid paths (each step has an edge)
+// =========================
+loop("R1", ["GF", "IQ", "MWS", "ACW", "PH", "EP", "GF"], {
+  type: "R",
+  label: "Infrastructure investment reinforcement loop"
+});
+
+loop("R2", ["CT", "UWS", "CT"], {
+  type: "R",
+  label: "Community trust reinforcement loop"
+});
+
+loop("B1", ["ACW", "UWS", "TSCW", "P", "ACW"], {
+  type: "B",
+  label: "Time burden & poverty balancing loop"
+});
+
+loop("B2", ["WD", "WC", "ACW", "WD"], {
+  type: "B",
+  label: "Environmental demand & contamination loop"
+});
+
+loop("B3", ["GL", "ACW", "GL"], {
+  type: "B",
+  label: "Groundwater extraction balancing loop"
+});
+
+loop("R3", ["ED", "HE", "PH", "EP", "ED"], {
+  type: "R",
+  label: "Education–health–productivity loop"
+});
+
+loop("B4", ["ACW", "WDHW", "PH", "ACW"], {
+  type: "B",
+  label: "Waterborne disease balancing loop"
+});
+
+loop("R4", ["ED", "P", "ACW", "PH", "EP", "ED"], {
+  type: "R",
+  label: "Education & poverty reinforcement loop"
+});

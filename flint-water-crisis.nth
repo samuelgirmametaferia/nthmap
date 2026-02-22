@@ -1,0 +1,90 @@
+// Flint Water Crisis - Causal Loop Diagram
+title("Flint Water Crisis – Causal Loop Diagram");
+
+legend({
+  title: "Legend",
+  description: "Systemic failure, citizen science, and public health.",
+  items: [
+    { symbol: "+", label: "Positive effect" },
+    { symbol: "-", label: "Negative effect" },
+    { symbol: "R", label: "Reinforcing loop" },
+    { symbol: "B", label: "Balancing loop" }
+  ]
+});
+
+option({
+  layout: "compact",
+  nodeFontSize: 11,
+  edgeFontSize: 9,
+  showNodeLabels: true
+});
+
+section("Water Source & Decision", ["EM", "CP", "SFR", "DW"]);
+section("Regulation & Infrastructure", ["FRW", "CC", "DEQ", "LL"]);
+section("Data & Denial", ["DM", "OR", "PS"]);
+section("Citizen Science & Truth", ["RC", "CS", "IT", "TR", "SB"]);
+section("Health & Trust", ["LW", "LP", "HI", "PT", "PV"]);
+
+node("EM", { label: "Emergency Manager / State Control", group: "policy", shape: "hexagon", size: 55 });
+node("CP", { label: "Cost Pressure", group: "economic", shape: "ellipse", size: 48 });
+node("SFR", { label: "Switch to Flint River", group: "policy", shape: "rectangle", size: 52 });
+node("DW", { label: "Detroit Water (Lake Huron)", group: "environmental", shape: "ellipse", size: 50 });
+
+node("FRW", { label: "Flint River Water (Corrosive)", group: "environmental", shape: "ellipse", size: 55 });
+node("CC", { label: "Corrosion Control (Phosphates)", group: "infrastructure", shape: "rectangle", size: 52 });
+node("DEQ", { label: "DEQ Failed to Require Phosphates", group: "policy", shape: "hexagon", size: 53 });
+node("LL", { label: "Lead Leaching from Pipes", group: "environmental", shape: "ellipse", size: 52 });
+
+node("DM", { label: "DEQ Data Manipulation", group: "policy", shape: "hexagon", size: 52 });
+node("OR", { label: "Official Lead Readings Low", group: "policy", shape: "rectangle", size: 55 });
+node("PS", { label: "Perceived Safety / Inaction", group: "policy", shape: "ellipse", size: 53 });
+
+node("RC", { label: "Resident Complaints", group: "social", shape: "ellipse", size: 52 });
+node("CS", { label: "Citizen Science", group: "social", shape: "ellipse", size: 56 });
+node("IT", { label: "Independent Testing", group: "social", shape: "rectangle", size: 52 });
+node("TR", { label: "Truth Revealed", group: "social", shape: "ellipse", size: 55 });
+node("SB", { label: "Switch Back to Detroit", group: "policy", shape: "rectangle", size: 53 });
+
+node("LW", { label: "Lead in Drinking Water", group: "environmental", shape: "ellipse", size: 53 });
+node("LP", { label: "Lead Poisoning", group: "health", shape: "ellipse", size: 56 });
+node("HI", { label: "Health Impacts", group: "health", shape: "ellipse", size: 55 });
+node("PT", { label: "Public Trust", group: "social", shape: "ellipse", size: 52 });
+node("PV", { label: "Poverty", group: "economic", shape: "ellipse", size: 48 });
+
+edge("EM", "SFR", { label: "+" });
+edge("CP", "SFR", { label: "+" });
+edge("SFR", "FRW", { label: "+" });
+edge("SFR", "DW", { label: "-" });
+edge("SB", "DW", { label: "+" });
+edge("SB", "FRW", { label: "-" });
+
+edge("FRW", "LL", { label: "+" });
+edge("CC", "LL", { label: "-" });
+edge("DEQ", "CC", { label: "-" });
+edge("LL", "LW", { label: "+" });
+
+edge("DEQ", "DM", { label: "+" });
+edge("DM", "OR", { label: "+" });
+edge("OR", "PS", { label: "+" });
+edge("PS", "SB", { label: "-" });
+edge("PS", "PT", { label: "-" });
+edge("PS", "DEQ", { label: "+" });
+
+edge("RC", "CS", { label: "+" });
+edge("LW", "RC", { label: "+" });
+edge("HI", "RC", { label: "+" });
+edge("CS", "IT", { label: "+" });
+edge("IT", "TR", { label: "+" });
+edge("TR", "SB", { label: "+" });
+edge("TR", "PS", { label: "-" });
+edge("PS", "TR", { label: "-" });
+edge("TR", "PT", { label: "-" });
+
+edge("LW", "LP", { label: "+" });
+edge("LP", "HI", { label: "+" });
+edge("PT", "RC", { label: "+" });
+edge("PV", "LP", { label: "+" });
+edge("PV", "HI", { label: "+" });
+
+loop("R1", ["DEQ", "DM", "OR", "PS", "DEQ"], { type: "R", label: "Reinforcing denial" });
+loop("B1", ["TR", "SB", "FRW", "LL", "LW", "LP", "HI", "RC", "CS", "IT", "TR"], { type: "B", label: "Citizen science forces correction" });
